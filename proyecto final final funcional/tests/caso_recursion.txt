@@ -1,0 +1,15 @@
+// Fase 4: Programa con funcion recursiva y ciclo
+// Calcula el factorial de un numero usando recursion
+
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+void main() {
+    int i = 1;
+    while (i <= 5) {
+        imprimir("Factorial de", i, "es", factorial(i));
+        i = i + 1;
+    }
+}

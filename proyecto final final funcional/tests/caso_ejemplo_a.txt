@@ -1,0 +1,16 @@
+int limite = 4;
+
+float area(float base, int altura) {
+    return base * altura / 2;
+}
+
+void main() {
+    int i = 0;
+    float suma = 0;
+    while (i < limite) {
+        suma = suma + area(i, 4);
+        i = i + 1;
+    }
+    if (suma > 10) imprimir("grande", suma);
+    else imprimir("pequena");
+}

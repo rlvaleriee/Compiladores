@@ -1,0 +1,22 @@
+// Archivo con errores sintacticos intencionales de distinto tipo
+int a = 5
+
+int b = ;
+
+void test() {
+    if (a > 0 {
+        b = 1;
+    }
+    
+    while () {
+        a = a + 1;
+    }
+    
+    return
+}
+
+else {
+    b = 2;
+}
+
+int c = (3 + );

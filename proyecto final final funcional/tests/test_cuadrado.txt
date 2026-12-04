@@ -1,0 +1,8 @@
+int cuadrado(int n) {
+    return n * n;
+}
+
+void main() {
+    int x = cuadrado(4);
+    imprimir("Resultado:", x);
+}
