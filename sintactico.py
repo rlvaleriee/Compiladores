@@ -33,19 +33,6 @@ class ASTNode:
         self.columna = columna
         self.detalle = detalle      # dato extra (p. ej. el tipo de un parámetro)
 
-    # Nombres en inglés que usan intermedio.py y mips.py (Fase 4)
-    @property
-    def kind(self) -> str:
-        return self.tipo
-
-    @property
-    def children(self) -> list:
-        return self.hijos
-
-    @property
-    def value(self) -> Optional[str]:
-        return self.valor
-
     def etiqueta(self) -> str:
         texto = self.tipo if self.valor is None else f"{self.tipo}: {self.valor}"
         return texto if self.detalle is None else f"{texto} ({self.detalle})"
