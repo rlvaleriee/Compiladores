@@ -1,4 +1,4 @@
-// Precedencia, asociatividad y paréntesis
+// Precedencia, asociatividad y parentesis
 int a = 2, b = 3, c;
 float r;
 c = a + b * 4;              // 2 + (3 * 4)

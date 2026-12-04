@@ -1,4 +1,4 @@
-// Funciones, parámetros, llamadas anidadas y recursión
+// Funciones, parametros, llamadas anidadas y recursion
 string saludo = "Hola mundo";
 
 int max(int a, int b) {
