@@ -7,7 +7,10 @@ Incluye además una interfaz gráfica interactiva (`gui.py`) en Tkinter.
 
 ## Integrantes
 
-- **Lucio L. Landero** — Carnet: `25060`
+- **Violeta Sofia Martinez Puente**
+- **Dalila Astrid Murcia Medina**
+- **Marelin Valeriana Romualdo Leonor**
+- **Lucio Luke Landero**
 
 ## Manual de usuario
 
