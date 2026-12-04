@@ -1,8 +1,0 @@
-// Fase 4: Programa con funcion no void que termina sin return
-int sin_retorno(int x) {
-    int y = x + 1;
-}
-
-void main() {
-    imprimir(sin_retorno(3));
-}

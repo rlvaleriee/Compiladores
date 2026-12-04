@@ -1,8 +1,0 @@
-// Fase 4: Programa que provoca recursion infinita (>1000 llamadas anidadas)
-int inf(int n) {
-    return inf(n + 1);
-}
-
-void main() {
-    inf(1);
-}
