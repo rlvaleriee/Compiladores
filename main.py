@@ -1,51 +1,50 @@
-"""
-MÓDULO: main.py
-PROYECTO FINAL: COMPILADORES - FASE 1
-Punto de entrada. Uso: python main.py <ruta_del_archivo>
-"""
-
+"""Punto de entrada del compilador: fases 1 y 2."""
+import argparse
 import sys
 from lexer import Lexer
+from sintactico import Parser
 
 
-def main() -> int:
-    if len(sys.argv) != 2:
-        print("Uso: python main.py <ruta_del_archivo>")
-        return 1
-
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-
-    ruta = sys.argv[1]
+def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    parser = argparse.ArgumentParser(description='Compilador - Fases 1 y 2')
+    parser.add_argument('ruta')
+    parser.add_argument('--tokens', action='store_true')
+    parser.add_argument('--ast', action='store_true')
+    args = parser.parse_args()
     try:
-        with open(ruta, "r", encoding="utf-8") as f:
+        with open(args.ruta, encoding='utf-8') as f:
             codigo = f.read()
-    except FileNotFoundError:
-        print(f"Error: no se encontró el archivo '{ruta}'.")
-        return 1
-    except (OSError, UnicodeDecodeError) as e:
-        print(f"Error al leer el archivo '{ruta}': {e}")
+    except (OSError, UnicodeError) as e:
+        print(f'Error al leer el archivo: {e}')
         return 1
 
     tokens, errores = Lexer(codigo).tokenize()
+    print('=== FASE 1: ANALISIS LEXICO ===')
+    eventos = [(t.line, t.column, 0, t) for t in tokens] + [(e.line, e.column, 1, e) for e in errores]
+    for linea, columna, tipo, obj in sorted(eventos, key=lambda x: x[:3]):
+        if tipo == 1:
+            print(f'[ERROR LEXICO] {obj.message} {obj.char!r} [Linea {linea}, Col {columna}]')
+        elif args.tokens or not args.ast:
+            print(f'[TOKEN] {obj.type:<16} {obj.value!r} [Linea {linea}, Col {columna}]')
+    print(f'Resumen: {len(tokens)} tokens, {len(errores)} errores lexicos.')
 
-    # Tokens y errores en el orden en que aparecen en el archivo
-    eventos = [("T", t.line, t.column, t) for t in tokens] + \
-              [("E", e.line, e.column, e) for e in errores]
-    eventos.sort(key=lambda x: (x[1], x[2]))
-
-    for tipo, _, _, obj in eventos:
-        if tipo == "T":
-            lexema = f"'{obj.value}'"
-            print(f"[TOKEN] Tipo: {obj.type:<16}| Lexema: {lexema:<14}| "
-                  f"Posición: [Línea {obj.line}, Col {obj.column}]")
-        else:
-            print(f"[ERROR LÉXICO] {obj.message} '{obj.char}' en "
-                  f"Posición: [Línea {obj.line}, Col {obj.column}]")
-
-    print(f"\nResumen: {len(tokens)} token(s) válido(s), {len(errores)} error(es) léxico(s).")
-    return 1 if errores else 0
+    print('\n=== FASE 2: ANALISIS SINTACTICO ===')
+    try:
+        ast, errores_sint = Parser(tokens).analizar()
+        for e in errores_sint:
+            print(f'[ERROR SINTACTICO] {e.mensaje} [Linea {e.linea}, Col {e.columna}]')
+        if not errores and not errores_sint:
+            print('=== AST ===')
+            ast.imprimir()
+            print('Analisis sintactico exitoso.')
+            return 0
+        print(f'Resumen: {len(errores_sint)} errores sintacticos.')
+    except RecursionError:
+        print('[ERROR SINTACTICO] Anidamiento excesivo.')
+    return 1
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())
